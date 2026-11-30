@@ -760,6 +760,29 @@ body {
   color: inherit;
 }
 
+/* A longer text with sections of its own, such as the privacy policy, reads
+   from the left rather than centred like a short thank-you. */
+.message-body:has(h2) {
+  width: 100%;
+  text-align: left;
+}
+
+.message-body h2 {
+  font-size: 1.4rem;
+  margin: 1.6rem 0 0.5rem;
+}
+
+.message-body ul {
+  padding-left: 1.3rem;
+  margin-bottom: 0.6rem;
+}
+
+.message-body li {
+  font-size: 1.05rem;
+  opacity: 0.85;
+  margin-bottom: 0.4rem;
+}
+
 /* Footer */
 .beach-footer {
   padding: 1.5rem;
