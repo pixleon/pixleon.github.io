@@ -430,9 +430,8 @@ body {
   border: 2px solid rgba(255,255,255,0.55);
 }
 
-/* The field on a row of its own, a button per language side by side under it. */
 .signup-form input[type="email"] {
-  flex: 1 1 100%;
+  flex: 1 1 240px;
   min-width: 0;
   background: var(--white);
   color: var(--dark);
@@ -444,7 +443,6 @@ body {
 }
 
 .signup-form button {
-  flex: 1 1 200px;
   background: var(--orange);
   color: var(--white);
   cursor: pointer;
