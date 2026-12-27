@@ -609,6 +609,11 @@ body {
   height: 34px;
 }
 
+/* 2x of its 22px. */
+.feature-card img.feature-img-bar {
+  height: 44px;
+}
+
 .feature-card h3 {
   font-size: 1.2rem;
   margin-bottom: 0.25rem;
