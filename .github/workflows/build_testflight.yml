@@ -2,7 +2,13 @@ name: TestFlight Upload
 
 on:
   workflow_dispatch:
-  # Chains off "Build iOS" (build_ios.yml). Only fires for the copy of
+    inputs:
+      runner:
+        description: "Mac to build on (macos-latest = older Xcode, Intel when no Arm one is free)"
+        type: choice
+        options: [xcode-27, macos-latest, macos-26-intel]
+        default: xcode-27
+  # Chains off "Build iOS" (build_ios_action.yml). Only fires for the copy of
   # this file on the default branch - that is a workflow_run rule, not a choice.
   workflow_run:
     workflows: ["Build iOS"]
@@ -14,7 +20,7 @@ env:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ${{ inputs.runner || 'xcode-27' }}
     # Manual runs always go; chained ones skip if the iOS build failed.
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
 
